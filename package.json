@@ -1,0 +1,24 @@
+{
+    "name": "hector-pm2-watcher",
+    "version": "2.0.0",
+    "description": "PM2 process watcher + server health monitor — sends data to Hector Monitor backend",
+    "main": "monitor.js",
+    "scripts": {
+        "start": "node monitor.js",
+        "pm2:start": "pm2 start monitor.js --name hector-monitor",
+        "pm2:stop": "pm2 stop hector-monitor",
+        "pm2:restart": "pm2 restart hector-monitor",
+        "pm2:logs": "pm2 logs hector-monitor",
+        "pm2:status": "pm2 status"
+    },
+    "keywords": [
+        "pm2",
+        "monitoring",
+        "health-check",
+        "server-health",
+        "hector"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {}
+}

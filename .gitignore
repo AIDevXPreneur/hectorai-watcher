@@ -1,0 +1,9 @@
+node_modules/
+.env
+logs/
+*.log
+.DS_Store
+src/
+package-lock.json
+*.pem
+*.key
