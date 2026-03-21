@@ -113,7 +113,9 @@ info "Install directory ready: $INSTALL_DIR"
 # ── Copy monitor.js ───────────────────────────────────────────────────────────
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cp "$SCRIPT_DIR/monitor.js" "$INSTALL_DIR/monitor.js"
-info "Copied monitor.js → $INSTALL_DIR/monitor.js"
+cp "$SCRIPT_DIR/uninstall.sh" "$INSTALL_DIR/uninstall.sh"
+chmod +x "$INSTALL_DIR/uninstall.sh"
+info "Copied monitor.js + uninstall.sh → $INSTALL_DIR/"
 
 # ── Write .env ────────────────────────────────────────────────────────────────
 cat > "$INSTALL_DIR/.env" <<EOF
@@ -136,6 +138,9 @@ DISK_THRESHOLD=${DISK_THRESHOLD}
 # ─── Timing ───────────────────────────────────────────────────────────────────
 HEALTH_CHECK_INTERVAL=${HEALTH_CHECK_INTERVAL}
 BREACH_BEFORE_ALERT=${BREACH_BEFORE_ALERT}
+
+# ─── Install Directory (used for auto-uninstall on deboard) ──────────────────
+INSTALL_DIR=${INSTALL_DIR}
 EOF
 
 chmod 600 "$INSTALL_DIR/.env"

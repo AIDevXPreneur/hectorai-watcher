@@ -94,7 +94,7 @@ async function sendToMonitor(endpoint, data) {
                         const parsed = JSON.parse(d);
                         if (parsed.action === 'uninstall') {
                             console.log('⛔ Server has been deboarded — auto-uninstalling...');
-                            const installDir = process.env.INSTALL_DIR || '/opt/hector-monitor';
+                            const installDir = process.env.INSTALL_DIR || __dirname;
                             exec(`bash ${installDir}/uninstall.sh --install-dir ${installDir}`, (err) => {
                                 if (err) console.error('Uninstall script error:', err.message);
                                 setTimeout(() => process.exit(0), 2000);
