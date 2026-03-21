@@ -86,12 +86,27 @@ async function sendToMonitor(endpoint, data) {
             },
             timeout: 5000,
         }, (res) => {
-            if (res.statusCode < 200 || res.statusCode >= 300) {
-                let d = '';
-                res.on('data', c => { d += c; });
-                res.on('end', () => console.error(`❌ Monitor API error HTTP ${res.statusCode}: ${d}`));
-            }
-            res.resume();
+            let d = '';
+            res.on('data', c => { d += c; });
+            res.on('end', () => {
+                if (res.statusCode === 410) {
+                    try {
+                        const parsed = JSON.parse(d);
+                        if (parsed.action === 'uninstall') {
+                            console.log('⛔ Server has been deboarded — auto-uninstalling...');
+                            const installDir = process.env.INSTALL_DIR || '/opt/hector-monitor';
+                            exec(`bash ${installDir}/uninstall.sh --install-dir ${installDir}`, (err) => {
+                                if (err) console.error('Uninstall script error:', err.message);
+                                setTimeout(() => process.exit(0), 2000);
+                            });
+                            return;
+                        }
+                    } catch (_) {}
+                }
+                if (res.statusCode < 200 || res.statusCode >= 300) {
+                    console.error(`❌ Monitor API error HTTP ${res.statusCode}: ${d}`);
+                }
+            });
         });
         req.on('error', (e) => console.error(`❌ Monitor API error: ${e.message}`));
         req.on('timeout', () => { req.destroy(); console.error('❌ Monitor API timeout'); });
